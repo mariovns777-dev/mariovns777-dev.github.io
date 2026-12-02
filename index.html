@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mário Vieira — Desenvolvedor Full Stack</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&display=swap">
+  <style>
+    :root {
+      --bg: #0d1017;
+      --bg2: #141921;
+      --bg3: #1b2232;
+      --border: #252e42;
+      --fg: #e4e8f2;
+      --fg2: #7a8499;
+      --accent: #f0a030;
+      --green: #2ec97a;
+      --radius: 12px;
+      color-scheme: dark;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 80px 0 60px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-inner {
+      display: flex;
+      align-items: flex-start;
+      gap: 32px;
+    }
+
+    .avatar {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      background: var(--bg3);
+      border: 2px solid var(--border);
+      flex-shrink: 0;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+    }
+
+    .hero-text h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 4px;
+    }
+
+    .hero-title {
+      font-size: 15px;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 14px;
+    }
+
+    .hero-bio {
+      font-size: 15px;
+      color: var(--fg2);
+      max-width: 560px;
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      color: var(--fg2);
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    /* Section */
+    .section {
+      padding: 56px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--fg2);
+      margin-bottom: 28px;
+    }
+
+    /* Project cards */
+    .projects {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .project-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      transition: border-color 0.2s;
+    }
+
+    .project-card:hover {
+      border-color: var(--accent);
+    }
+
+    .project-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 10px;
+    }
+
+    .project-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+    }
+
+    .project-type {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 20px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .type-pwa { background: rgba(240,160,48,0.12); color: var(--accent); }
+    .type-web { background: rgba(46,201,122,0.12); color: var(--green); }
+    .type-auto { background: rgba(148,120,248,0.12); color: #9478f8; }
+
+    .project-desc {
+      font-size: 14px;
+      color: var(--fg2);
+      margin-bottom: 16px;
+      line-height: 1.7;
+    }
+
+    .project-highlights {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 20px;
+    }
+
+    .project-highlights li {
+      font-size: 13px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .project-highlights li::before {
+      content: '→';
+      color: var(--accent);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .project-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 20px;
+    }
+
+    .stack-tag {
+      font-size: 11px;
+      font-weight: 600;
+      font-family: 'Space Grotesk', sans-serif;
+      padding: 3px 10px;
+      border-radius: 6px;
+      background: var(--bg3);
+      color: var(--fg2);
+      border: 1px solid var(--border);
+    }
+
+    .project-links {
+      display: flex;
+      gap: 12px;
+    }
+
+    .btn {
+      font-size: 13px;
+      font-weight: 600;
+      font-family: 'Space Grotesk', sans-serif;
+      padding: 8px 16px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: opacity 0.15s;
+    }
+
+    .btn:hover { opacity: 0.8; text-decoration: none; }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #000;
+    }
+
+    .btn-secondary {
+      background: var(--bg3);
+      color: var(--fg);
+      border: 1px solid var(--border);
+    }
+
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 14px;
+    }
+
+    .skill-group {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+
+    .skill-group-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .skill-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .skill-list li {
+      font-size: 13px;
+      color: var(--fg2);
+    }
+
+    /* Contact */
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Footer */
+    .footer {
+      padding: 32px 0;
+      text-align: center;
+      font-size: 13px;
+      color: var(--fg2);
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .hero { padding: 48px 0 40px; }
+      .hero-inner { flex-direction: column; gap: 20px; }
+      .hero-text h1 { font-size: 26px; }
+      .project-header { flex-direction: column; gap: 8px; }
+      .container { padding: 0 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="container">
+      <div class="hero-inner">
+        <div class="avatar">👨🏾‍💻</div>
+        <div class="hero-text">
+          <h1>Mário Vieira</h1>
+          <div class="hero-title">Desenvolvedor Full Stack · Automação · IA Aplicada</div>
+          <p class="hero-bio">
+            Desenvolvo soluções web, automações e bots que eliminam trabalho manual. Uso inteligência artificial para entregar projetos com mais velocidade e qualidade. Formado em Ciência de Dados pela Estácio.
+          </p>
+          <div class="hero-tags">
+            <span class="tag">Python</span>
+            <span class="tag">Node.js</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">SQL</span>
+            <span class="tag">n8n</span>
+            <span class="tag">Automação</span>
+            <span class="tag">PWA</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Projects -->
+  <div class="section">
+    <div class="container">
+      <div class="section-label">Projetos</div>
+      <div class="projects">
+
+        <!-- Projeto 1: App Inspeção -->
+        <div class="project-card">
+          <div class="project-header">
+            <div class="project-name">App de Inspeção Industrial</div>
+            <span class="project-type type-pwa">PWA</span>
+          </div>
+          <p class="project-desc">
+            Aplicativo web progressivo para coleta de dados de inspeção técnica em campo, com funcionamento 100% offline e geração automática de relatórios. Desenvolvido para inspetores que trabalham em ambientes sem conexão estável.
+          </p>
+          <ul class="project-highlights">
+            <li>Coleta de dados offline com sincronização automática ao reconectar</li>
+            <li>Ditado por voz nos campos de descrição e recomendação</li>
+            <li>Matriz de risco 5×5 configurável com cálculo automático de prioridade</li>
+            <li>Exportação em JSON, CSV e texto formatado para integração com sistemas ERP</li>
+            <li>Suporte a múltiplos tipos de equipamento: tanques, dutos, linhas e esferas</li>
+            <li>Gestão de fotos vinculadas a cada ocorrência de defeito</li>
+          </ul>
+          <div class="project-stack">
+            <span class="stack-tag">HTML5</span>
+            <span class="stack-tag">JavaScript</span>
+            <span class="stack-tag">IndexedDB</span>
+            <span class="stack-tag">Service Worker</span>
+            <span class="stack-tag">Web Speech API</span>
+            <span class="stack-tag">PWA</span>
+            <span class="stack-tag">CSS3</span>
+          </div>
+          <div class="project-links">
+            <span class="btn btn-secondary" style="cursor: default;">Código privado — uso empresarial</span>
+          </div>
+        </div>
+
+        <!-- Projeto 2: Poker -->
+        <div class="project-card">
+          <div class="project-header">
+            <div class="project-name">Poker do Zero — Site Interativo</div>
+            <span class="project-type type-web">Web</span>
+          </div>
+          <p class="project-desc">
+            Site completo para produto de curso de poker, com landing page, conteúdo didático e interface interativa. Projeto com foco em conversão e experiência do usuário.
+          </p>
+          <ul class="project-highlights">
+            <li>Landing page responsiva com seções de benefícios e depoimentos</li>
+            <li>Interface interativa desenvolvida em HTML/CSS/JS puro</li>
+            <li>Otimizado para dispositivos móveis</li>
+          </ul>
+          <div class="project-stack">
+            <span class="stack-tag">HTML5</span>
+            <span class="stack-tag">CSS3</span>
+            <span class="stack-tag">JavaScript</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/mariovns777-dev/pokerdozero-site" target="_blank" class="btn btn-primary">Ver no GitHub</a>
+          </div>
+        </div>
+
+        <!-- Projeto 3: Script RI -->
+        <div class="project-card">
+          <div class="project-header">
+            <div class="project-name">Automação de Registros de Inspeção — SAP</div>
+            <span class="project-type type-auto">Automação</span>
+          </div>
+          <p class="project-desc">
+            Script de automação para criação de Registros de Inspeção (RIs) no SAP, eliminando o processo manual de entrada de dados. Reduziu em mais de 70% o tempo de criação de cada registro.
+          </p>
+          <ul class="project-highlights">
+            <li>Leitura de base de dados e preenchimento automático de formulários SAP</li>
+            <li>Tratamento de erros e validação de campos obrigatórios</li>
+            <li>Log de execução para auditoria de cada registro criado</li>
+          </ul>
+          <div class="project-stack">
+            <span class="stack-tag">VBA</span>
+            <span class="stack-tag">SAP GUI Scripting</span>
+            <span class="stack-tag">Excel</span>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/mariovns777-dev/Script-RI-s" target="_blank" class="btn btn-primary">Ver no GitHub</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Skills -->
+  <div class="section">
+    <div class="container">
+      <div class="section-label">Habilidades</div>
+      <div class="skills-grid">
+        <div class="skill-group">
+          <div class="skill-group-label">Linguagens</div>
+          <ul class="skill-list">
+            <li>Python</li>
+            <li>JavaScript / Node.js</li>
+            <li>SQL</li>
+            <li>VBA</li>
+            <li>HTML / CSS</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-label">Automação</div>
+          <ul class="skill-list">
+            <li>n8n</li>
+            <li>Make (Integromat)</li>
+            <li>SAP GUI Scripting</li>
+            <li>Web Scraping</li>
+            <li>Bots WhatsApp</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-label">Web & Apps</div>
+          <ul class="skill-list">
+            <li>PWA (offline first)</li>
+            <li>IndexedDB</li>
+            <li>Service Workers</li>
+            <li>APIs REST</li>
+            <li>Webhooks</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-label">IA & Dados</div>
+          <ul class="skill-list">
+            <li>Claude / GPT integrations</li>
+            <li>Machine Learning básico</li>
+            <li>Análise de dados</li>
+            <li>Ciência de Dados (Estácio)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contact -->
+  <div class="section">
+    <div class="container">
+      <div class="section-label">Contato</div>
+      <div class="contact-links">
+        <a href="https://github.com/mariovns777-dev" target="_blank" class="btn btn-secondary">GitHub</a>
+        <a href="https://www.workana.com" target="_blank" class="btn btn-secondary">Workana</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="container">
+      Mário Vieira · Desenvolvedor Full Stack · Brasil
+    </div>
+  </div>
+
+</body>
+</html>
