@@ -2,430 +2,557 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="claude:viewport-fit-sides" content="cover">
   <title>Mário Vieira — Desenvolvedor Full Stack</title>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
   <style>
+    /*
+      Design: Precision Engineering meets Modern Software
+      Tokens: deep navy + amber-copper accent
+      Type: Space Grotesk (display) · Inter (body) · JetBrains Mono (code/labels)
+      Layout: dot-grid ground, spec-sheet project cards, left-bar accent
+    */
     :root {
-      --bg: #0d1017;
-      --bg2: #141921;
-      --bg3: #1b2232;
-      --border: #252e42;
-      --fg: #e4e8f2;
-      --fg2: #7a8499;
-      --accent: #f0a030;
-      --green: #2ec97a;
-      --radius: 12px;
+      --bg:      #090c12;
+      --bg2:     #0f1420;
+      --bg3:     #161d2e;
+      --border:  #1f2d45;
+      --border2: #263548;
+      --fg:      #dde3f0;
+      --fg2:     #5e6e8a;
+      --fg3:     #3a4a62;
+      --accent:  #e8820c;
+      --adim:    rgba(232,130,12,.12);
+      --aglow:   rgba(232,130,12,.06);
+      --mono: 'JetBrains Mono', 'Fira Code', monospace;
       color-scheme: dark;
     }
 
+    @media (prefers-color-scheme: light) {
+      :root:not([data-theme="dark"]) {
+        --bg:      #f0f2f7;
+        --bg2:     #ffffff;
+        --bg3:     #e4e8f2;
+        --border:  #cdd4e4;
+        --border2: #bcc5d8;
+        --fg:      #111828;
+        --fg2:     #5a6a85;
+        --fg3:     #8a9ab8;
+        --accent:  #c46a08;
+        --adim:    rgba(196,106,8,.10);
+        --aglow:   rgba(196,106,8,.05);
+        color-scheme: light;
+      }
+    }
+    :root[data-theme="light"] {
+      --bg:      #f0f2f7;
+      --bg2:     #ffffff;
+      --bg3:     #e4e8f2;
+      --border:  #cdd4e4;
+      --border2: #bcc5d8;
+      --fg:      #111828;
+      --fg2:     #5a6a85;
+      --fg3:     #8a9ab8;
+      --accent:  #c46a08;
+      --adim:    rgba(196,106,8,.10);
+      --aglow:   rgba(196,106,8,.05);
+      color-scheme: light;
+    }
+
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
 
     body {
       background: var(--bg);
       color: var(--fg);
       font-family: 'Inter', system-ui, sans-serif;
-      font-size: 16px;
+      font-size: 15px;
       line-height: 1.65;
+      padding-left:  max(0px, env(safe-area-inset-left,  0px));
+      padding-right: max(0px, env(safe-area-inset-right, 0px));
+      background-image: radial-gradient(circle, var(--border) 1px, transparent 1px);
+      background-size: 32px 32px;
+      background-attachment: fixed;
     }
 
     a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
+    a:hover { opacity: .8; }
 
-    .container {
-      max-width: 860px;
+    .wrap {
+      max-width: 900px;
       margin: 0 auto;
-      padding: 0 24px;
+      padding-left:  max(24px, env(safe-area-inset-left,  0px));
+      padding-right: max(24px, env(safe-area-inset-right, 0px));
     }
 
-    /* Hero */
-    .hero {
-      padding: 80px 0 60px;
-      border-bottom: 1px solid var(--border);
+    /* ── HERO ─────────────────────────────────── */
+    .hero { padding: 96px 0 80px; position: relative; }
+    .hero::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border2) 20%, var(--border2) 80%, transparent);
     }
 
-    .hero-inner {
-      display: flex;
-      align-items: flex-start;
-      gap: 32px;
-    }
-
-    .avatar {
-      width: 88px;
-      height: 88px;
-      border-radius: 50%;
-      background: var(--bg3);
-      border: 2px solid var(--border);
-      flex-shrink: 0;
-      overflow: hidden;
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--accent);
+      letter-spacing: .5px;
+      margin-bottom: 20px;
       display: flex;
       align-items: center;
-      justify-content: center;
-      font-size: 36px;
+      gap: 10px;
     }
+    .eyebrow::before { content: ''; width: 32px; height: 1px; background: var(--accent); }
 
-    .hero-text h1 {
+    .hero-name {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 32px;
+      font-size: clamp(44px, 8vw, 76px);
       font-weight: 700;
-      letter-spacing: -0.5px;
-      margin-bottom: 4px;
+      letter-spacing: -2.5px;
+      line-height: 1.0;
+      margin-bottom: 22px;
     }
+    .hero-name .o { color: var(--accent); }
 
-    .hero-title {
-      font-size: 15px;
-      color: var(--accent);
-      font-weight: 500;
-      margin-bottom: 14px;
+    .hero-role {
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--fg2);
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
+    .cursor {
+      display: inline-block;
+      width: 8px; height: 14px;
+      background: var(--accent);
+      vertical-align: middle;
+      animation: blink 1.1s step-end infinite;
+    }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
 
     .hero-bio {
-      font-size: 15px;
+      font-size: 16px;
       color: var(--fg2);
-      max-width: 560px;
-      line-height: 1.7;
-      margin-bottom: 20px;
+      max-width: 520px;
+      line-height: 1.8;
+      margin-bottom: 36px;
     }
+    .hero-bio strong { color: var(--fg); font-weight: 500; }
 
-    .hero-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .tag {
-      font-size: 12px;
-      font-weight: 600;
-      padding: 4px 12px;
-      border-radius: 20px;
-      border: 1px solid var(--border);
-      color: var(--fg2);
-      font-family: 'Space Grotesk', sans-serif;
-    }
-
-    /* Section */
-    .section {
-      padding: 56px 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .section-label {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      color: var(--fg2);
-      margin-bottom: 28px;
-    }
-
-    /* Project cards */
-    .projects {
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
-
-    .project-card {
-      background: var(--bg2);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 28px;
-      transition: border-color 0.2s;
-    }
-
-    .project-card:hover {
-      border-color: var(--accent);
-    }
-
-    .project-header {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 10px;
-    }
-
-    .project-name {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 18px;
-      font-weight: 700;
-      letter-spacing: -0.2px;
-    }
-
-    .project-type {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 20px;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .type-pwa { background: rgba(240,160,48,0.12); color: var(--accent); }
-    .type-web { background: rgba(46,201,122,0.12); color: var(--green); }
-    .type-auto { background: rgba(148,120,248,0.12); color: #9478f8; }
-
-    .project-desc {
-      font-size: 14px;
-      color: var(--fg2);
-      margin-bottom: 16px;
-      line-height: 1.7;
-    }
-
-    .project-highlights {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin-bottom: 20px;
-    }
-
-    .project-highlights li {
-      font-size: 13px;
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-    }
-
-    .project-highlights li::before {
-      content: '→';
-      color: var(--accent);
-      font-weight: 700;
-      flex-shrink: 0;
-    }
-
-    .project-stack {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 20px;
-    }
-
-    .stack-tag {
-      font-size: 11px;
-      font-weight: 600;
-      font-family: 'Space Grotesk', sans-serif;
-      padding: 3px 10px;
-      border-radius: 6px;
-      background: var(--bg3);
-      color: var(--fg2);
-      border: 1px solid var(--border);
-    }
-
-    .project-links {
-      display: flex;
-      gap: 12px;
-    }
+    .cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
 
     .btn {
+      font-family: 'Space Grotesk', sans-serif;
       font-size: 13px;
       font-weight: 600;
-      font-family: 'Space Grotesk', sans-serif;
-      padding: 8px 16px;
-      border-radius: 8px;
+      padding: 10px 20px;
+      border-radius: 6px;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      transition: opacity 0.15s;
+      gap: 8px;
+      transition: opacity .15s, transform .15s;
+      border: none;
+      cursor: pointer;
+    }
+    .btn:hover { opacity: .82; transform: translateY(-1px); text-decoration: none; }
+    .btn-p { background: var(--accent); color: #fff; }
+    .btn-s { background: var(--bg2); color: var(--fg); border: 1px solid var(--border2); }
+
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 36px;
+      margin-top: 56px;
+      padding-top: 36px;
+      border-top: 1px solid var(--border);
+    }
+    .stat-val {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -.5px;
+    }
+    .stat-val em { color: var(--accent); font-style: normal; }
+    .stat-key { font-family: var(--mono); font-size: 11px; color: var(--fg2); margin-top: 2px; }
+
+    /* ── SECTION ──────────────────────────────── */
+    .sec { padding: 72px 0; }
+    .sec + .sec { padding-top: 0; }
+
+    .sec-head {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+    .sec-num { font-family: var(--mono); font-size: 11px; color: var(--accent); }
+    .sec-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -.3px;
+    }
+    .sec-line { flex: 1; height: 1px; background: linear-gradient(90deg, var(--border2), transparent); }
+
+    /* ── PROJECT CARDS ────────────────────────── */
+    .project {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 16px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .project:hover {
+      border-color: var(--border2);
+      box-shadow: 0 0 48px var(--aglow);
+    }
+    /* Left accent bar */
+    .project::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 3px;
+      background: var(--border2);
+      transition: background .2s;
+    }
+    .project:hover::before,
+    .project.featured::before { background: var(--accent); }
+
+    .p-inner { padding: 28px 32px 28px 35px; }
+
+    .p-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+    .p-type {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--fg3);
+      text-transform: uppercase;
+      letter-spacing: .4px;
+    }
+    .badge {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 500;
+      padding: 3px 9px;
+      border-radius: 4px;
+      border: 1px solid;
+    }
+    .badge-f { border-color: var(--accent); color: var(--accent); background: var(--adim); }
+    .badge-g { border-color: var(--border2); color: var(--fg2); }
+
+    .p-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -.3px;
+      margin-bottom: 10px;
+    }
+    .p-desc {
+      font-size: 14px;
+      color: var(--fg2);
+      max-width: 600px;
+      line-height: 1.75;
+      margin-bottom: 20px;
     }
 
-    .btn:hover { opacity: 0.8; text-decoration: none; }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #000;
+    .p-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 24px;
+      margin-bottom: 24px;
+    }
+    .p-list li {
+      font-size: 13px;
+      color: var(--fg2);
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      min-width: 0;
+    }
+    .p-list li::before {
+      content: '//';
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--accent);
+      flex-shrink: 0;
+      margin-top: 2px;
     }
 
-    .btn-secondary {
+    .p-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .stack { display: flex; flex-wrap: wrap; gap: 6px; }
+    .stag {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 4px;
       background: var(--bg3);
-      color: var(--fg);
+      color: var(--fg2);
       border: 1px solid var(--border);
     }
 
-    /* Skills */
+    .p-links { display: flex; gap: 10px; flex-shrink: 0; }
+
+    /* ── SKILLS ───────────────────────────────── */
     .skills-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-      gap: 14px;
-    }
-
-    .skill-group {
-      background: var(--bg2);
+      gap: 1px;
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--border);
     }
-
-    .skill-group-label {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.5px;
+    .sg {
+      background: var(--bg2);
+      padding: 20px;
+    }
+    .sg-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: .8px;
       text-transform: uppercase;
       color: var(--accent);
-      margin-bottom: 10px;
-    }
-
-    .skill-list {
-      list-style: none;
+      margin-bottom: 12px;
       display: flex;
-      flex-direction: column;
-      gap: 5px;
+      align-items: center;
+      gap: 8px;
     }
+    .sg-label::after { content: ''; flex: 1; height: 1px; background: var(--border2); }
+    .sg ul { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .sg ul li { font-family: var(--mono); font-size: 12px; color: var(--fg2); }
 
-    .skill-list li {
-      font-size: 13px;
-      color: var(--fg2);
-    }
-
-    /* Contact */
-    .contact-links {
+    /* ── CONTACT ──────────────────────────────── */
+    .contact-block {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 40px;
       display: flex;
+      align-items: center;
+      justify-content: space-between;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 24px;
+      position: relative;
+      overflow: hidden;
     }
+    .contact-block::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 3px;
+      background: var(--accent);
+    }
+    .contact-block::after {
+      content: '';
+      position: absolute;
+      right: -60px; top: -60px;
+      width: 180px; height: 180px;
+      border-radius: 50%;
+      background: var(--adim);
+      pointer-events: none;
+    }
+    .c-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .c-sub { font-size: 14px; color: var(--fg2); }
+    .c-links { display: flex; gap: 10px; flex-wrap: wrap; position: relative; z-index: 1; }
 
-    /* Footer */
+    /* ── FOOTER ───────────────────────────────── */
     .footer {
-      padding: 32px 0;
+      padding: 32px 0 40px;
       text-align: center;
-      font-size: 13px;
-      color: var(--fg2);
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--fg3);
+      letter-spacing: .3px;
     }
 
-    /* Responsive */
-    @media (max-width: 600px) {
-      .hero { padding: 48px 0 40px; }
-      .hero-inner { flex-direction: column; gap: 20px; }
-      .hero-text h1 { font-size: 26px; }
-      .project-header { flex-direction: column; gap: 8px; }
-      .container { padding: 0 16px; }
+    /* ── RESPONSIVE ───────────────────────────── */
+    @media (max-width: 640px) {
+      .hero { padding: 60px 0 52px; }
+      .wrap { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+      .p-inner { padding: 20px 20px 20px 24px; }
+      .p-list { grid-template-columns: 1fr; }
+      .contact-block { padding: 28px 24px 28px 28px; }
+      .hero-name { letter-spacing: -1.5px; }
+      .stats { gap: 24px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cursor { animation: none; opacity: 1; }
+      .btn, .project { transition: none; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Hero -->
-  <div class="hero">
-    <div class="container">
-      <div class="hero-inner">
-        <div class="avatar">👨🏾‍💻</div>
-        <div class="hero-text">
-          <h1>Mário Vieira</h1>
-          <div class="hero-title">Desenvolvedor Full Stack · Automação · IA Aplicada</div>
-          <p class="hero-bio">
-            Desenvolvo soluções web, automações e bots que eliminam trabalho manual. Uso inteligência artificial para entregar projetos com mais velocidade e qualidade. Formado em Ciência de Dados pela Estácio.
-          </p>
-          <div class="hero-tags">
-            <span class="tag">Python</span>
-            <span class="tag">Node.js</span>
-            <span class="tag">JavaScript</span>
-            <span class="tag">SQL</span>
-            <span class="tag">n8n</span>
-            <span class="tag">Automação</span>
-            <span class="tag">PWA</span>
-          </div>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">desenvolvedor.full_stack</div>
+      <h1 class="hero-name">Mári<span class="o">o</span><br>Vieira</h1>
+      <div class="hero-role">$ automação · web · IA aplicada<span class="cursor"></span></div>
+      <p class="hero-bio">
+        Desenvolvo <strong>automações</strong>, <strong>apps web</strong> e <strong>bots</strong> que eliminam trabalho manual. Uso inteligência artificial para entregar o que levaria dias — em horas.
+      </p>
+      <div class="cta">
+        <a href="https://www.workana.com" target="_blank" class="btn btn-p">Contratar no Workana</a>
+        <a href="https://github.com/mariovns777-dev" target="_blank" class="btn btn-s">GitHub</a>
+      </div>
+      <div class="stats">
+        <div>
+          <div class="stat-val">3<em>+</em></div>
+          <div class="stat-key">projetos_entregues</div>
+        </div>
+        <div>
+          <div class="stat-val">70<em>%</em></div>
+          <div class="stat-key">redução_de_tempo</div>
+        </div>
+        <div>
+          <div class="stat-val">PWA</div>
+          <div class="stat-key">offline_first</div>
+        </div>
+        <div>
+          <div class="stat-val">SAP</div>
+          <div class="stat-key">integrado</div>
         </div>
       </div>
     </div>
-  </div>
+  </section>
 
-  <!-- Projects -->
-  <div class="section">
-    <div class="container">
-      <div class="section-label">Projetos</div>
-      <div class="projects">
-
-        <!-- Projeto 1: App Inspeção -->
-        <div class="project-card">
-          <div class="project-header">
-            <div class="project-name">App de Inspeção Industrial</div>
-            <span class="project-type type-pwa">PWA</span>
-          </div>
-          <p class="project-desc">
-            Aplicativo web progressivo para coleta de dados de inspeção técnica em campo, com funcionamento 100% offline e geração automática de relatórios. Desenvolvido para inspetores que trabalham em ambientes sem conexão estável.
-          </p>
-          <ul class="project-highlights">
-            <li>Coleta de dados offline com sincronização automática ao reconectar</li>
-            <li>Ditado por voz nos campos de descrição e recomendação</li>
-            <li>Matriz de risco 5×5 configurável com cálculo automático de prioridade</li>
-            <li>Exportação em JSON, CSV e texto formatado para integração com sistemas ERP</li>
-            <li>Suporte a múltiplos tipos de equipamento: tanques, dutos, linhas e esferas</li>
-            <li>Gestão de fotos vinculadas a cada ocorrência de defeito</li>
-          </ul>
-          <div class="project-stack">
-            <span class="stack-tag">HTML5</span>
-            <span class="stack-tag">JavaScript</span>
-            <span class="stack-tag">IndexedDB</span>
-            <span class="stack-tag">Service Worker</span>
-            <span class="stack-tag">Web Speech API</span>
-            <span class="stack-tag">PWA</span>
-            <span class="stack-tag">CSS3</span>
-          </div>
-          <div class="project-links">
-            <span class="btn btn-secondary" style="cursor: default;">Código privado — uso empresarial</span>
-          </div>
-        </div>
-
-        <!-- Projeto 2: Poker -->
-        <div class="project-card">
-          <div class="project-header">
-            <div class="project-name">Poker do Zero — Site Interativo</div>
-            <span class="project-type type-web">Web</span>
-          </div>
-          <p class="project-desc">
-            Site completo para produto de curso de poker, com landing page, conteúdo didático e interface interativa. Projeto com foco em conversão e experiência do usuário.
-          </p>
-          <ul class="project-highlights">
-            <li>Landing page responsiva com seções de benefícios e depoimentos</li>
-            <li>Interface interativa desenvolvida em HTML/CSS/JS puro</li>
-            <li>Otimizado para dispositivos móveis</li>
-          </ul>
-          <div class="project-stack">
-            <span class="stack-tag">HTML5</span>
-            <span class="stack-tag">CSS3</span>
-            <span class="stack-tag">JavaScript</span>
-          </div>
-          <div class="project-links">
-            <a href="https://github.com/mariovns777-dev/pokerdozero-site" target="_blank" class="btn btn-primary">Ver no GitHub</a>
-          </div>
-        </div>
-
-        <!-- Projeto 3: Script RI -->
-        <div class="project-card">
-          <div class="project-header">
-            <div class="project-name">Automação de Registros de Inspeção — SAP</div>
-            <span class="project-type type-auto">Automação</span>
-          </div>
-          <p class="project-desc">
-            Script de automação para criação de Registros de Inspeção (RIs) no SAP, eliminando o processo manual de entrada de dados. Reduziu em mais de 70% o tempo de criação de cada registro.
-          </p>
-          <ul class="project-highlights">
-            <li>Leitura de base de dados e preenchimento automático de formulários SAP</li>
-            <li>Tratamento de erros e validação de campos obrigatórios</li>
-            <li>Log de execução para auditoria de cada registro criado</li>
-          </ul>
-          <div class="project-stack">
-            <span class="stack-tag">VBA</span>
-            <span class="stack-tag">SAP GUI Scripting</span>
-            <span class="stack-tag">Excel</span>
-          </div>
-          <div class="project-links">
-            <a href="https://github.com/mariovns777-dev/Script-RI-s" target="_blank" class="btn btn-primary">Ver no GitHub</a>
-          </div>
-        </div>
-
+  <!-- PROJECTS -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">01</span>
+        <h2 class="sec-title">Projetos</h2>
+        <div class="sec-line"></div>
       </div>
-    </div>
-  </div>
 
-  <!-- Skills -->
-  <div class="section">
-    <div class="container">
-      <div class="section-label">Habilidades</div>
+      <div class="project featured">
+        <div class="p-inner">
+          <div class="p-meta">
+            <span class="p-type">pwa · offline-first · industrial</span>
+            <span class="badge badge-f">destaque</span>
+          </div>
+          <div class="p-name">App de Inspeção Industrial</div>
+          <p class="p-desc">Aplicativo web progressivo para coleta de dados de inspeção técnica em campo. Funciona 100% offline, gera relatórios automáticos e exporta diretamente para sistemas ERP. Construído para ambientes industriais sem conexão estável.</p>
+          <ul class="p-list">
+            <li>Coleta offline com sincronização automática</li>
+            <li>Ditado por voz — mãos livres em campo</li>
+            <li>Matriz de risco 5×5 com prioridade automática</li>
+            <li>Exportação JSON, CSV e texto para ERP</li>
+            <li>Gestão de fotos por ocorrência de defeito</li>
+            <li>Suporte a tanques, dutos, linhas e esferas</li>
+          </ul>
+          <div class="p-foot">
+            <div class="stack">
+              <span class="stag">HTML5</span>
+              <span class="stag">JavaScript</span>
+              <span class="stag">IndexedDB</span>
+              <span class="stag">Service Worker</span>
+              <span class="stag">Web Speech API</span>
+              <span class="stag">PWA</span>
+            </div>
+            <div class="p-links">
+              <span class="btn btn-s" style="cursor:default;opacity:.5;font-size:12px;">uso empresarial</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="project">
+        <div class="p-inner">
+          <div class="p-meta">
+            <span class="p-type">web · front-end · produto</span>
+            <span class="badge badge-g">público</span>
+          </div>
+          <div class="p-name">Poker do Zero — Site Interativo</div>
+          <p class="p-desc">Landing page e conteúdo interativo para produto de curso de poker. Foco em conversão e experiência do usuário em dispositivos móveis.</p>
+          <ul class="p-list">
+            <li>Layout responsivo mobile-first</li>
+            <li>Componentes interativos em JS puro</li>
+            <li>Otimizado para conversão</li>
+          </ul>
+          <div class="p-foot">
+            <div class="stack">
+              <span class="stag">HTML5</span>
+              <span class="stag">CSS3</span>
+              <span class="stag">JavaScript</span>
+            </div>
+            <div class="p-links">
+              <a href="https://github.com/mariovns777-dev/pokerdozero-site" target="_blank" class="btn btn-s">GitHub →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="project">
+        <div class="p-inner">
+          <div class="p-meta">
+            <span class="p-type">automação · erp · processo</span>
+            <span class="badge badge-g">público</span>
+          </div>
+          <div class="p-name">Automação de RIs no SAP</div>
+          <p class="p-desc">Script que automatiza a criação de Registros de Inspeção no SAP, eliminando entrada manual de dados. Reduziu em mais de 70% o tempo de criação de cada registro.</p>
+          <ul class="p-list">
+            <li>Leitura de base e preenchimento automático</li>
+            <li>Validação de campos e tratamento de erros</li>
+            <li>Log de auditoria por execução</li>
+          </ul>
+          <div class="p-foot">
+            <div class="stack">
+              <span class="stag">VBA</span>
+              <span class="stag">SAP GUI Scripting</span>
+              <span class="stag">Excel</span>
+            </div>
+            <div class="p-links">
+              <a href="https://github.com/mariovns777-dev/Script-RI-s" target="_blank" class="btn btn-s">GitHub →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">02</span>
+        <h2 class="sec-title">Habilidades</h2>
+        <div class="sec-line"></div>
+      </div>
       <div class="skills-grid">
-        <div class="skill-group">
-          <div class="skill-group-label">Linguagens</div>
-          <ul class="skill-list">
+        <div class="sg">
+          <div class="sg-label">Linguagens</div>
+          <ul>
             <li>Python</li>
             <li>JavaScript / Node.js</li>
             <li>SQL</li>
@@ -433,55 +560,63 @@
             <li>HTML / CSS</li>
           </ul>
         </div>
-        <div class="skill-group">
-          <div class="skill-group-label">Automação</div>
-          <ul class="skill-list">
+        <div class="sg">
+          <div class="sg-label">Automação</div>
+          <ul>
             <li>n8n</li>
             <li>Make (Integromat)</li>
             <li>SAP GUI Scripting</li>
-            <li>Web Scraping</li>
             <li>Bots WhatsApp</li>
+            <li>Web Scraping</li>
           </ul>
         </div>
-        <div class="skill-group">
-          <div class="skill-group-label">Web & Apps</div>
-          <ul class="skill-list">
-            <li>PWA (offline first)</li>
+        <div class="sg">
+          <div class="sg-label">Web & Apps</div>
+          <ul>
+            <li>PWA offline-first</li>
             <li>IndexedDB</li>
             <li>Service Workers</li>
             <li>APIs REST</li>
             <li>Webhooks</li>
           </ul>
         </div>
-        <div class="skill-group">
-          <div class="skill-group-label">IA & Dados</div>
-          <ul class="skill-list">
-            <li>Claude / GPT integrations</li>
-            <li>Machine Learning básico</li>
+        <div class="sg">
+          <div class="sg-label">IA & Dados</div>
+          <ul>
+            <li>Claude / GPT integrado</li>
+            <li>Machine Learning</li>
             <li>Análise de dados</li>
-            <li>Ciência de Dados (Estácio)</li>
+            <li>Ciência de Dados</li>
           </ul>
         </div>
       </div>
     </div>
-  </div>
+  </section>
 
-  <!-- Contact -->
-  <div class="section">
-    <div class="container">
-      <div class="section-label">Contato</div>
-      <div class="contact-links">
-        <a href="https://github.com/mariovns777-dev" target="_blank" class="btn btn-secondary">GitHub</a>
-        <a href="https://www.workana.com" target="_blank" class="btn btn-secondary">Workana</a>
+  <!-- CONTACT -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">03</span>
+        <h2 class="sec-title">Contato</h2>
+        <div class="sec-line"></div>
+      </div>
+      <div class="contact-block">
+        <div>
+          <div class="c-title">Vamos trabalhar juntos?</div>
+          <div class="c-sub">Disponível para automação, desenvolvimento web e integração de sistemas.</div>
+        </div>
+        <div class="c-links">
+          <a href="https://www.workana.com" target="_blank" class="btn btn-p">Workana</a>
+          <a href="https://github.com/mariovns777-dev" target="_blank" class="btn btn-s">GitHub</a>
+        </div>
       </div>
     </div>
-  </div>
+  </section>
 
-  <div class="footer">
-    <div class="container">
-      Mário Vieira · Desenvolvedor Full Stack · Brasil
-    </div>
-  </div>
+  <footer class="footer">
+    <div class="wrap">© 2026 · Mário Vieira · mariovns777-dev.github.io</div>
+  </footer>
 
 </body>
 </html>
