@@ -65,6 +65,20 @@ a{color:var(--fg);text-decoration:none}
 .btn-p{background:var(--acc);color:#06061a}
 .btn-s{background:transparent;color:var(--fg2);border:1px solid var(--b2)}
 
+/* HERO PHOTO */
+.hero-inner{display:flex;align-items:center;justify-content:space-between;gap:48px}
+.hero-text{flex:1;min-width:0}
+.hero-photo{
+  flex-shrink:0;
+  width:200px;height:200px;
+  border-radius:50%;
+  overflow:hidden;
+  border:2px solid rgba(34,211,238,.25);
+  box-shadow:0 0 48px rgba(34,211,238,.12),0 0 0 6px rgba(34,211,238,.05);
+  position:relative;z-index:1;
+}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center 10%}
+
 /* SECTION */
 .sec{padding:72px 0}
 .sec-h{
@@ -129,9 +143,11 @@ a{color:var(--fg);text-decoration:none}
 /* FOOTER */
 .foot{padding:32px 0 40px;text-align:center;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--fg3)}
 
-@media(max-width:600px){
+@media(max-width:640px){
   .hero{padding:64px 0 56px}
   .w{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+  .hero-inner{flex-direction:column-reverse;align-items:flex-start;gap:28px}
+  .hero-photo{width:120px;height:120px}
   .hero-name{letter-spacing:-2px}
   .pj{padding:20px}
   .cc{padding:28px}
@@ -142,12 +158,19 @@ a{color:var(--fg);text-decoration:none}
 
 <section class="hero">
 <div class="w">
-  <div class="hero-eyebrow">desenvolvedor.full_stack</div>
-  <h1 class="hero-name">Mário<br><span class="u">Vieira</span></h1>
-  <p class="hero-sub">Automação, apps web e IA aplicada. Entrego em horas o que levaria dias.</p>
-  <div class="cta">
-    <a href="https://www.workana.com" target="_blank" class="btn btn-p">Contratar no Workana</a>
-    <a href="https://github.com/mariovns777-dev" target="_blank" class="btn btn-s">GitHub</a>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-eyebrow">desenvolvedor.full_stack</div>
+      <h1 class="hero-name">Mário<br><span class="u">Vieira</span></h1>
+      <p class="hero-sub">Automação, apps web e IA aplicada. Entrego em horas o que levaria dias.</p>
+      <div class="cta">
+        <a href="https://www.workana.com" target="_blank" class="btn btn-p">Contratar no Workana</a>
+        <a href="https://github.com/mariovns777-dev" target="_blank" class="btn btn-s">GitHub</a>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <img src="./foto.jpg" alt="Mário Vieira">
+    </div>
   </div>
 </div>
 </section>
